@@ -1,6 +1,12 @@
 # CHANGELOG BACKPORTDOLCONTEXT FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
 
+- FIX: New translations of a module hidden up to 24 h after its update :   1.3.3
+  - The translations interface is now checked by the browser each time (ETag, 304 without body when unchanged)
+    instead of being kept 24 h, and the translations cached in the browser are checked again in background every
+    5 minutes: new keys are used at once on the page.
+  - The JS files of the module are loaded with their date: an update of the module is not hidden by the browser cache.
+
 - FIX: A tool or a context var defined with overwrite could never be replaced :   1.3.2
   - The second definition threw « Cannot redefine property » (ex: setEventMessage). An entry defined with overwrite
     may now be replaced by another call with overwrite; one defined without overwrite stays protected.

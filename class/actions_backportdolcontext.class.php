@@ -156,9 +156,10 @@ class ActionsBackportDolContext extends CommonHookActions
 				$jsContextVars['DOL_LANG_INTERFACE_URL'] = dol_buildpath('backportdolcontext/backport/langs/langs-tool-interface.php', 1);// For langs tool
 			}
 
-			// Load context and all js tools
+			// Load context and all js tools, with the date of the file: an update of the module is not hidden by the browser cache
+			$jsContextPath = dol_buildpath('backportdolcontext/backport/includes/dolibarr-js-context', 0);
 			foreach ($jsContextFiles as $jsContextFile) {
-				print '<script nonce="'.getNonce().'" src="'.$jsContextPathUrl.'/'.$jsContextFile.'" ></script>'."\n";
+				print '<script nonce="'.getNonce().'" src="'.$jsContextPathUrl.'/'.$jsContextFile.'?v='.((int) @filemtime($jsContextPath.'/'.$jsContextFile)).'" ></script>'."\n";
 			}
 
 			// DEFINE FIRST NEEDED JS CONTEXT VARS
@@ -169,7 +170,8 @@ class ActionsBackportDolContext extends CommonHookActions
 
 			// INCLUDE FOOTER JS FOR Dynamic reload DOM via Dolibarr hook
 			$footerJsPathUrl = dol_buildpath('backportdolcontext/backport/lib_foot.js.php', 1);
-			print '<script nonce="'.getNonce().'" src="'.$footerJsPathUrl.'" ></script>'."\n";
+			$footerJsVersion = max((int) @filemtime(dol_buildpath('backportdolcontext/backport/lib_foot.js.php', 0)), (int) @filemtime(dol_buildpath('backportdolcontext/backport/lib_initTooltips.js', 0)));
+			print '<script nonce="'.getNonce().'" src="'.$footerJsPathUrl.'?v='.$footerJsVersion.'" ></script>'."\n";
 		}
 
 	}
