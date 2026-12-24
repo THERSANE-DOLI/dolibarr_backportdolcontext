@@ -54,6 +54,9 @@
 
 	const _awaitHooks = {};  // Async hooks storage
 
+	// Data of the Ready event once fired, for Dolibarr.ready() called later
+	let _readyData = null;
+
 	// Debug flag (disabled by default)
 	let _debug = false;
 
@@ -402,6 +405,33 @@
 		},
 
 		/**
+		 * Wait for the Dolibarr context to be ready (DOM loaded, Init done, tools defined).
+		 * Works even if called after the Ready event. Backport of Dolibarr 25.
+		 *
+		 * @param {function} [callback] Optional function called with the Ready data
+		 * @returns {Promise<Object>} Resolved with the Ready data
+		 */
+		ready(callback) {
+			return new Promise(resolve => {
+				const done = data => {
+					if (typeof callback === 'function') callback(data);
+					resolve(data);
+				};
+
+				if (_readyData) {
+					done(_readyData);
+					return;
+				}
+
+				const listener = data => {
+					this.off('Ready', listener);
+					done(data);
+				};
+				this.on('Ready', listener);
+			});
+		},
+
+		/**
 		 * Register an asynchronous hook
 		 * @param {string} eventName
 		 * @param {function} fn Async function receiving previous result
@@ -470,7 +500,8 @@
 		};
 
 		const fireReady = () => {
-			Dolibarr.executeHook('Ready', { context: Dolibarr });
+			_readyData = { context: Dolibarr };
+			Dolibarr.executeHook('Ready', _readyData);
 			Dolibarr.log('Context Ready done');
 		};
 

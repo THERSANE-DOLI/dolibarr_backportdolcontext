@@ -186,6 +186,14 @@ var Dolibarr = {
 	off(eventName, callback) {},
 
 	/**
+	 * Wait for the Dolibarr context to be ready (DOM loaded, Init done, tools defined).
+	 * Works even if called after the Ready event.
+	 * @param {function} [callback] Optional function called with the Ready data
+	 * @returns {Promise<Object>} Resolved with the Ready data
+	 */
+	ready(callback) {},
+
+	/**
 	 * Register an asynchronous hook
 	 * @param {string} eventName
 	 * @param {function} fn Async function receiving previous result

@@ -1,6 +1,10 @@
 # CHANGELOG BACKPORTDOLCONTEXT FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
 
+- NEW: Backport of Dolibarr.ready() and Dolibarr.tools.fetch from Dolibarr 25 :   1.4.0
+  - Dolibarr.ready() waits for the context and its tools, even when called late.
+  - Dolibarr.tools.fetch sends ajax requests with the anti CSRF token and shows the errors.
+
 - FIX: New translations of a module hidden up to 24 h after its update :   1.3.3
   - The translations interface is now checked by the browser each time (ETag, 304 without body when unchanged)
     instead of being kept 24 h, and the translations cached in the browser are checked again in background every

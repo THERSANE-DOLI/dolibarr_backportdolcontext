@@ -145,7 +145,8 @@ class ActionsBackportDolContext extends CommonHookActions
 			$jsContextPathUrl = dol_buildpath('backportdolcontext/backport/includes/dolibarr-js-context', 1);
 			$jsContextFiles = [
 				'dolibarr-context.umd.js', // The js Dolibarr context definition
-				'dolibarr-tool.seteventmessage.js' // The first tools to help dev for easy event in js
+				'dolibarr-tool.seteventmessage.js', // The first tools to help dev for easy event in js
+				'dolibarr-tool.fetch.js' // Ajax requests with anti CSRF token and error handling (backport of Dolibarr 25)
 			];
 
 			if (! defined('NOREQUIRETRAN')) {
